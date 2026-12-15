@@ -55,6 +55,7 @@ dependencies {
     implementation("io.coil-kt:coil:2.7.0")
     implementation("com.airbnb.android:lottie:6.6.7")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
     testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
