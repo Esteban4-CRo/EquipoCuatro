@@ -19,7 +19,7 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 abstract class FormFragment(private val editing: Boolean) : Fragment(R.layout.fragment_form) {
-    private val model: FormViewModel by viewModels { DogViewModelFactory(repository()) }
+    private val model: FormViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = DataBindingUtil.bind<FragmentFormBinding>(view)!!

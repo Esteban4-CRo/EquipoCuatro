@@ -5,12 +5,17 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
-class FirestoreCitaDataSource(
+@Singleton
+class FirestoreCitaDataSource
+@Inject
+constructor(
     private val firestore: FirebaseFirestore,
     private val auth: FirebaseAuth,
 ) : CitaDataSource {

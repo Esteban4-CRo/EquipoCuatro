@@ -16,13 +16,13 @@ import com.dogapp.R
 import com.dogapp.SessionViewModel
 import com.dogapp.databinding.FragmentLoginBinding
 import com.dogapp.viewmodel.AuthViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class LoginFragment : Fragment(R.layout.fragment_login) {
     private val session: SessionViewModel by activityViewModels()
-    private val model: AuthViewModel by viewModels {
-        DogViewModelFactory(authRepository = authRepository())
-    }
+    private val model: AuthViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = DataBindingUtil.bind<FragmentLoginBinding>(view)!!
