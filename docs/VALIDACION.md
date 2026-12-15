@@ -15,6 +15,27 @@ Entorno: Windows, Android Studio JBR, Gradle 8.11.1, SDK de compilación 36 y em
 
 Las pruebas del repositorio verifican turnos autogenerados, normalización de texto, límites, validación de teléfono y síntoma, rutas de subrazas, cambio de imagen, edición sin conexión cuando se conserva la raza, eliminación selectiva y ausencia de escrituras parciales ante errores de red. MockWebServer comprueba los contratos Retrofit sin depender de la API pública.
 
+## Pruebas unitarias de ViewModels
+
+JUnit 4 + Mockito (`mockito-core` y `mockito-kotlin`), `kotlinx-coroutines-test` e `InstantTaskExecutorRule`. Cada ViewModel se construye directamente con repositorios mock; estas pruebas no usan Hilt, Room, Retrofit ni red real.
+
+| ViewModel | Método público | Test que lo cubre | ¿Cubierto? | % del ViewModel |
+|---|---|---|---|---|
+| `AuthViewModel` | `login()` | `login exitoso autentica y apaga busy`, `login fallido emite error de login y no autentica`, `login con campos vacios no llama al repositorio`, `login ignora llamadas duplicadas mientras esta ocupado` | Sí | 100 % (2/2) |
+| `AuthViewModel` | `register()` | `register exitoso autentica y apaga busy`, `register fallido emite error de registro y no autentica`, `register con campos vacios no llama al repositorio` | Sí | |
+| `CitasViewModel` | `retry()` | `retry clears error and reloads citas from repository` | Sí | 100 % (3/3) |
+| `CitasViewModel` | `clearError()` | `clearError resets error state to null` | Sí | |
+| `CitasViewModel` | `delete(id)` | `delete removes appointment and marks deleted true`, `delete ignores blank id without calling repository`, `delete prevents duplicate concurrent calls while deletion is in flight`, `delete failure sets error message and resets deleting state` | Sí | |
+| `FormViewModel` | `updateCanSave()` | `updateCanSave exige ready campos requeridos y no estar ocupado` | Sí | 100 % (5/5) |
+| `FormViewModel` | `loadBreeds()` | `carga el catalogo de razas al iniciar`, `si falla el catalogo muestra error y apaga loading` | Sí | |
+| `FormViewModel` | `initialize(id)` | `initialize con id vacio marca ready sin consultar el repositorio`, `initialize con id carga la cita y llena los campos`, `initialize con id inexistente reporta error y no queda ready`, `initialize no vuelve a consultar si ya esta ready` | Sí | |
+| `FormViewModel` | `save(id)` | `save sin sintoma reporta error y no escribe`, `save con raza fuera del catalogo reporta error y no escribe`, `save valido llama al repositorio una sola vez y completa`, `save en edicion conserva la raza original y llama una vez`, `save con error de red conserva el formulario y apaga busy`, `save ignora llamadas duplicadas mientras esta ocupado` | Sí | |
+| `FormViewModel` | `breedLabel(path)` (companion) | `breedLabel convierte rutas en etiquetas legibles` | Sí | |
+
+`SessionViewModel` no expone métodos públicos; solo el estado `authenticated`, por lo que no tiene lógica propia que probar.
+
+Total: **10/10 métodos públicos con test (100 %)**. La meta de la rúbrica es 50 % por ViewModel. `./gradlew testDebugUnitTest` ejecuta 50 pruebas (27 previas y 23 nuevas) sin fallos.
+
 La prueba instrumentada de pantallas establece una sesión autenticada exclusivamente desde el APK de pruebas para aislar la biometría. Esto **no constituye evidencia de autenticación con una huella real**. No existe ese acceso en el código de producción. Ejecutar las pruebas instrumentadas en un emulador de pruebas dedicado, sin datos personales.
 
 ## Reproducción
