@@ -68,6 +68,7 @@ class AuthViewModelTest {
         advanceUntilIdle()
 
         assertEquals(AuthViewModel.AuthError.LOGIN, viewModel.errorEvent.value)
+        assertNull(viewModel.errorMessage.value)
         assertFalse(viewModel.authenticated.value)
         assertEquals(false, viewModel.busy.value)
     }
@@ -122,7 +123,22 @@ class AuthViewModelTest {
     }
 
     @Test
-    fun `register fallido emite error de registro y no autentica`() = runTest {
+    fun `register fallido por cuenta existente emite mensaje por defecto`() = runTest {
+        whenever(repository.signUp(any(), any())).thenThrow(RuntimeException("registro"))
+        val viewModel = crearViewModel()
+        viewModel.credenciales()
+
+        viewModel.register()
+        advanceUntilIdle()
+
+        assertEquals(AuthViewModel.AuthError.REGISTER, viewModel.errorEvent.value)
+        assertNull(viewModel.errorMessage.value)
+        assertFalse(viewModel.authenticated.value)
+        assertEquals(false, viewModel.busy.value)
+    }
+
+    @Test
+    fun `register con validacion local conserva el mensaje descriptivo`() = runTest {
         whenever(repository.signUp(any(), any())).thenThrow(IllegalArgumentException("La contraseña debe tener 6 dígitos numéricos."))
         val viewModel = crearViewModel()
         viewModel.credenciales()

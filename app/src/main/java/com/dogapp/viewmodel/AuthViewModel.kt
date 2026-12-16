@@ -6,11 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dogapp.repository.AuthRepository
 import com.google.firebase.FirebaseNetworkException
-import com.google.firebase.auth.FirebaseAuthException
-import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
-import com.google.firebase.auth.FirebaseAuthInvalidUserException
-import com.google.firebase.auth.FirebaseAuthUserCollisionException
-import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.google.firebase.firestore.FirebaseFirestoreException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -83,29 +78,10 @@ class AuthViewModel @Inject constructor(private val repository: AuthRepository) 
 
     private fun resolveErrorMessage(error: Exception, type: AuthError): String? =
         when (error) {
-            is IllegalArgumentException -> error.message
-            is FirebaseAuthWeakPasswordException ->
-                "La contraseña debe tener 6 dígitos numéricos."
-            is FirebaseAuthUserCollisionException ->
-                "Este correo ya está registrado. Toca Login para iniciar sesión."
-            is FirebaseAuthInvalidUserException ->
-                "No existe una cuenta registrada con este correo."
-            is FirebaseAuthInvalidCredentialsException ->
-                if (type == AuthError.REGISTER) "Ingresa un correo electrónico válido."
-                else "Correo o contraseña incorrectos."
+            is IllegalArgumentException ->
+                if (type == AuthError.REGISTER) error.message else null
             is FirebaseNetworkException ->
                 "Sin conexión a internet. Verifica tu red."
-            is FirebaseAuthException ->
-                when (error.errorCode) {
-                    "ERROR_INVALID_EMAIL" -> "Ingresa un correo electrónico válido."
-                    "ERROR_EMAIL_ALREADY_IN_USE" ->
-                        "Este correo ya está registrado. Toca Login para iniciar sesión."
-                    "ERROR_WEAK_PASSWORD" -> "La contraseña debe tener 6 dígitos numéricos."
-                    "ERROR_USER_NOT_FOUND" -> "No existe una cuenta registrada con este correo."
-                    "ERROR_WRONG_PASSWORD",
-                    "ERROR_INVALID_CREDENTIAL" -> "Correo o contraseña incorrectos."
-                    else -> null
-                }
             is FirebaseFirestoreException ->
                 "No se pudo guardar tu perfil en Firestore. Intenta de nuevo."
             else -> null
