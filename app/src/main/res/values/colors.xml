@@ -11,4 +11,5 @@
     <color name="card_stroke">#ECEDEF</color>
     <color name="turn_accent">#B52D3B</color>
     <color name="auth_disabled">#6A737D</color>
+    <color name="auth_helper">#B0BEC5</color>
 </resources>

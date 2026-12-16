@@ -21,6 +21,14 @@ rules_version = '2';
 // Fields:
 //   - lastTurn: int (required, >= 1, increments by +1 on update)
 //
+// Collection: users
+// Document ID: {userId} (must match request.auth.uid)
+// Fields:
+//   - uid: string (required, immutable, must match request.auth.uid, 1..128 chars)
+//   - email: string (required, 3..40 chars, valid email matching auth token)
+//   - createdAt: timestamp (required, immutable, server timestamp)
+//   - updatedAt: timestamp (required, server timestamp)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -72,6 +80,18 @@ service cloud.firestore {
         url.size() >= 10 &&
         url.size() <= 500 &&
         url.matches("^https://.*");
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 40 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function matchesAuthEmail(email) {
+      return !('email' in request.auth.token) ||
+        email.lower() == request.auth.token.email.lower();
     }
 
     function isValidSymptom(sintoma) {
@@ -132,6 +152,33 @@ service cloud.firestore {
         data.lastTurn <= 1000000000;
     }
 
+    function isValidUserCreate(data, userId) {
+      let allowed = ['uid', 'email', 'createdAt', 'updatedAt'];
+      return hasRequiredFields(allowed) &&
+        hasOnlyAllowedFields(allowed) &&
+        validStringLength('uid', 1, 128) &&
+        data.uid == userId &&
+        isValidEmail(data.email) &&
+        matchesAuthEmail(data.email) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidUserUpdate(data) {
+      let allowed = ['uid', 'email', 'createdAt', 'updatedAt'];
+      return hasRequiredFields(allowed) &&
+        hasOnlyAllowedFields(allowed) &&
+        validStringLength('uid', 1, 128) &&
+        isValidEmail(data.email) &&
+        matchesAuthEmail(data.email) &&
+        data.createdAt is timestamp &&
+        data.createdAt == resource.data.createdAt &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -152,6 +199,17 @@ service cloud.firestore {
       allow read: if isOwner(userId);
       allow create: if isOwner(userId) && isValidCounterCreate(request.resource.data);
       allow update: if isOwner(userId) && isValidCounterUpdate(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidUserCreate(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        isValidUserUpdate(request.resource.data);
       allow delete: if false;
     }
 

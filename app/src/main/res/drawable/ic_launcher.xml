@@ -1,10 +1,15 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
-            <solid android:color="@color/charcoal"/>
-            <corners android:radius="20dp"/>
+            <solid android:color="@color/charcoal" />
+            <corners android:radius="20dp" />
         </shape>
     </item>
-    <item android:drawable="@drawable/ic_paw" android:top="14dp" android:bottom="14dp" android:left="14dp" android:right="14dp"/>
+    <item
+        android:drawable="@drawable/dog_head"
+        android:left="6dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="4dp" />
 </layer-list>

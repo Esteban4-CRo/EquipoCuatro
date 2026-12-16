@@ -43,9 +43,13 @@ class AuthRepositoryTest {
     }
 
     @Test
-    fun `signUp rejects non-numeric or overlength password`() = runTest {
+    fun `signUp rejects non-numeric, short, or overlength password`() = runTest {
         try {
             repository.signUp("vet@dogapp.com", "1234567")
+            fail("Expected validation failure")
+        } catch (_: IllegalArgumentException) {}
+        try {
+            repository.signUp("vet@dogapp.com", "12345")
             fail("Expected validation failure")
         } catch (_: IllegalArgumentException) {}
         try {
@@ -56,9 +60,13 @@ class AuthRepositoryTest {
     }
 
     @Test
-    fun `signUp rejects email over 40 chars`() = runTest {
+    fun `signUp rejects invalid email format or over 40 chars`() = runTest {
         try {
             repository.signUp("a".repeat(32) + "@dogapp.co", "123456")
+            fail("Expected validation failure")
+        } catch (_: IllegalArgumentException) {}
+        try {
+            repository.signUp("usuario-sin-arroba", "123456")
             fail("Expected validation failure")
         } catch (_: IllegalArgumentException) {}
         assertFalse(repository.isSignedIn())
