@@ -10,6 +10,9 @@
     <string name="password">Password</string>
     <string name="login">Login</string>
     <string name="register">Regístrate</string>
+    <string name="register_title">Registro de usuario</string>
+    <string name="register_submit">Registrarme</string>
+    <string name="back_to_login">Ya tengo cuenta · Iniciar sesión</string>
     <string name="login_failed">Login incorrecto</string>
     <string name="register_failed">Error en el registro</string>
     <string name="password_helper">6 dígitos numéricos</string>
