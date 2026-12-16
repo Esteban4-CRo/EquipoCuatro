@@ -7,12 +7,9 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FakeAuthDataSource : AuthDataSource {
-    private var uid: String? = null
+    var uid: String? = null
     var lastEmail: String? = null
     var shouldFail = false
-
-    override val currentUserUid: String?
-        get() = uid
 
     override suspend fun signIn(email: String, password: String) {
         if (shouldFail) error("Invalid credentials")
@@ -25,10 +22,6 @@ class FakeAuthDataSource : AuthDataSource {
         lastEmail = email.trim()
         uid = "uid-2"
     }
-
-    override fun signOut() {
-        uid = null
-    }
 }
 
 class AuthRepositoryTest {
@@ -38,7 +31,7 @@ class AuthRepositoryTest {
     @Test
     fun `signIn succeeds with valid email and numeric password up to 6 digits`() = runTest {
         repository.signIn(" vet@dogapp.com ", "123456")
-        assertTrue(repository.isSignedIn())
+        assertNotNull(dataSource.uid)
         assertEquals("vet@dogapp.com", dataSource.lastEmail)
     }
 
@@ -56,7 +49,7 @@ class AuthRepositoryTest {
             repository.signUp("vet@dogapp.com", "abc123")
             fail("Expected validation failure")
         } catch (_: IllegalArgumentException) {}
-        assertFalse(repository.isSignedIn())
+        assertNull(dataSource.uid)
     }
 
     @Test
@@ -69,14 +62,14 @@ class AuthRepositoryTest {
             repository.signUp("usuario-sin-arroba", "123456")
             fail("Expected validation failure")
         } catch (_: IllegalArgumentException) {}
-        assertFalse(repository.isSignedIn())
+        assertNull(dataSource.uid)
     }
 
     @Test
     fun `signIn accepts 40 char email including spaces and propagates failure`() = runTest {
         val maxEmail = "vet user ".padEnd(30, 'a') + "@dog.co" // 37 chars <= 40
         repository.signIn(" $maxEmail ", "123456") // 39 chars total
-        assertTrue(repository.isSignedIn())
+        assertNotNull(dataSource.uid)
 
         dataSource.shouldFail = true
         try {

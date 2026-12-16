@@ -322,4 +322,59 @@ class FormViewModelTest {
         assertEquals("Akita", FormViewModel.breedLabel("akita"))
         assertEquals("Hound afghan", FormViewModel.breedLabel("hound/afghan"))
     }
+
+    @Test
+    fun `save rechaza telefono invalido sin llamar al repositorio`() = runTest {
+        val viewModel = crearViewModel()
+        advanceUntilIdle()
+        viewModel.initialize("")
+        viewModel.completarFormulario()
+        viewModel.telefono = "abc"
+        viewModel.updateCanSave()
+
+        assertEquals(false, viewModel.canSave.value)
+        viewModel.save("")
+        advanceUntilIdle()
+
+        verify(repository, never()).save(any(), any(), any(), any(), any(), any())
+    }
+
+    @Test
+    fun `save completado bloquea un segundo envio duplicado`() = runTest {
+        whenever(repository.save(any(), any(), any(), any(), any(), any())).thenReturn("new-id")
+        val viewModel = crearViewModel()
+        advanceUntilIdle()
+        viewModel.initialize("")
+        viewModel.completarFormulario()
+
+        viewModel.save("")
+        advanceUntilIdle()
+        assertTrue(viewModel.completed.value)
+        assertEquals(false, viewModel.canSave.value)
+
+        viewModel.save("")
+        advanceUntilIdle()
+
+        verify(repository, times(1)).save(any(), any(), any(), any(), any(), any())
+    }
+
+    @Test
+    fun `loadBreeds tras fallo conserva los datos escritos en el formulario`() = runTest {
+        whenever(repository.breeds())
+            .thenThrow(IllegalStateException("offline"))
+            .thenReturn(catalogo)
+        val viewModel = FormViewModel(repository, SavedStateHandle())
+        advanceUntilIdle()
+        viewModel.initialize("")
+        viewModel.completarFormulario()
+
+        assertTrue(viewModel.breeds.value.isEmpty())
+        viewModel.loadBreeds()
+        advanceUntilIdle()
+
+        assertEquals(catalogo, viewModel.breeds.value)
+        assertEquals("Luna", viewModel.nombre)
+        assertEquals("Akita", viewModel.raza)
+        assertNull(viewModel.error.value)
+    }
 }

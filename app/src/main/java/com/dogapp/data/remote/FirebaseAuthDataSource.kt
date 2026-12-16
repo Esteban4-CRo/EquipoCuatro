@@ -15,9 +15,6 @@ constructor(
     private val auth: FirebaseAuth,
     private val firestore: FirebaseFirestore,
 ) : AuthDataSource {
-    override val currentUserUid: String?
-        get() = auth.currentUser?.uid
-
     override suspend fun signIn(email: String, password: String) {
         val result = auth.signInWithEmailAndPassword(email.trim(), password).await()
         val user = result.user ?: auth.currentUser ?: throw IllegalStateException("Usuario no autenticado.")
@@ -30,10 +27,6 @@ constructor(
         val user = result.user ?: auth.currentUser ?: throw IllegalStateException("Usuario no autenticado.")
         user.getIdToken(false).await()
         syncUserProfile(user, email, isNewUser = true)
-    }
-
-    override fun signOut() {
-        auth.signOut()
     }
 
     private suspend fun syncUserProfile(
