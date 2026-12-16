@@ -94,7 +94,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:gravity="center"
-                                android:text="@{cita.sintoma}"
+                                android:text="@{cita != null ? cita.sintoma : &quot;&quot;}"
                                 android:textColor="@color/muted"
                                 android:textSize="16sp" />
 
@@ -116,7 +116,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:text="@{cita.propietario}"
+                                android:text="@{cita != null ? cita.propietario : &quot;&quot;}"
                                 android:textColor="@color/ink"
                                 android:textSize="18sp" />
 
@@ -133,7 +133,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
-                                android:text="@{cita.telefono}"
+                                android:text="@{cita != null ? cita.telefono : &quot;&quot;}"
                                 android:textColor="@color/ink"
                                 android:textIsSelectable="true"
                                 android:textSize="18sp" />
