@@ -123,7 +123,7 @@ class AuthViewModelTest {
 
     @Test
     fun `register fallido emite error de registro y no autentica`() = runTest {
-        whenever(repository.signUp(any(), any())).thenThrow(RuntimeException("registro"))
+        whenever(repository.signUp(any(), any())).thenThrow(IllegalArgumentException("La contraseña debe tener 6 dígitos numéricos."))
         val viewModel = crearViewModel()
         viewModel.credenciales()
 
@@ -131,6 +131,7 @@ class AuthViewModelTest {
         advanceUntilIdle()
 
         assertEquals(AuthViewModel.AuthError.REGISTER, viewModel.errorEvent.value)
+        assertEquals("La contraseña debe tener 6 dígitos numéricos.", viewModel.errorMessage.value)
         assertFalse(viewModel.authenticated.value)
         assertEquals(false, viewModel.busy.value)
     }

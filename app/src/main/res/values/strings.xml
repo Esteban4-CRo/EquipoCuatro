@@ -12,6 +12,7 @@
     <string name="register">Regístrate</string>
     <string name="login_failed">Login incorrecto</string>
     <string name="register_failed">Error en el registro</string>
+    <string name="password_helper">6 dígitos numéricos</string>
     <string name="pet_name">Nombre de la Mascota</string>
     <string name="breed">Raza</string>
     <string name="owner">Nombre del Propietario</string>
