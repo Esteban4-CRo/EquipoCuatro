@@ -29,6 +29,12 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = model
 
+        binding.register.setOnClickListener {
+            if (findNavController().currentDestination?.id == R.id.loginFragment) {
+                findNavController().navigate(R.id.login_to_register)
+            }
+        }
+
         requireActivity()
             .onBackPressedDispatcher
             .addCallback(
