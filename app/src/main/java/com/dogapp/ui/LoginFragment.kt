@@ -2,6 +2,7 @@ package com.dogapp.ui
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
@@ -15,7 +16,6 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentLoginBinding
 import com.dogapp.viewmodel.AuthViewModel
 import com.dogapp.viewmodel.SessionViewModel
-import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -62,7 +62,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                                     AuthViewModel.AuthError.REGISTER -> R.string.register_failed
                                 }
                             val message = model.errorMessage.value ?: getString(fallbackResId)
-                            Snackbar.make(view, message, Snackbar.LENGTH_LONG).show()
+                            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
                             model.errorEvent.value = null
                             model.errorMessage.value = null
                         }
