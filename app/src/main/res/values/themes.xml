@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.DogApp" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Base.Theme.DogApp.Common" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/purple</item>
         <item name="colorPrimaryVariant">@color/charcoal</item>
         <item name="colorSecondary">@color/coral</item>
@@ -11,6 +11,7 @@
         <item name="android:windowBackground">@color/charcoal</item>
         <item name="textInputStyle">@style/DogField</item>
     </style>
+    <style name="Base.Theme.DogApp" parent="Base.Theme.DogApp.Common"/>
     <style name="DogField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">8dp</item>
         <item name="boxCornerRadiusTopEnd">8dp</item>
