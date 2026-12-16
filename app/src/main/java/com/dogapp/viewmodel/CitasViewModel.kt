@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
-class CitasViewModel @Inject constructor(val repository: CitaRepository) : ViewModel() {
+class CitasViewModel @Inject constructor(private val repository: CitaRepository) : ViewModel() {
     private val reloadTrigger = MutableStateFlow(0)
     private var hasLoadedOnce = false
 
@@ -49,6 +49,9 @@ class CitasViewModel @Inject constructor(val repository: CitaRepository) : ViewM
 
     val deleting = MutableStateFlow(value = false)
     val deleted = MutableStateFlow(value = false)
+
+    fun cita(id: String) =
+        repository.observe(id).catch { error.value = "No se pudo cargar la cita." }
 
     fun retry() {
         hasLoadedOnce = false

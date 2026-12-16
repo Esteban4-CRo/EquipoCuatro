@@ -13,7 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.dogapp.R
-import com.dogapp.SessionViewModel
+import com.dogapp.viewmodel.SessionViewModel
 import com.dogapp.databinding.FragmentLoginBinding
 import com.dogapp.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint

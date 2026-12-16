@@ -1,5 +1,7 @@
 package com.dogapp
 
+import com.dogapp.viewmodel.SessionViewModel
+
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.NavHostFragment
 import androidx.test.core.app.ActivityScenario

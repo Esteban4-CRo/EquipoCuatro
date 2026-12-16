@@ -16,7 +16,6 @@ import com.dogapp.databinding.FragmentDetailBinding
 import com.dogapp.viewmodel.CitasViewModel
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -38,9 +37,7 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    model.repository
-                        .observe(id)
-                        .catch { model.error.value = "No se pudo cargar la cita." }
+                    model.cita(id)
                         .collect { cita ->
                             b.isLoading = false
                             if (cita == null) {
@@ -58,8 +55,8 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
                 }
                 launch {
                     model.deleting.collect {
-                        b.isLoading = it
-                        b.actionsEnabled = !it
+                        b.isLoading = it || b.cita == null
+                        b.actionsEnabled = !it && b.cita != null
                     }
                 }
                 launch {
@@ -73,7 +70,7 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
                         it?.let { message ->
                             b.isLoading = false
                             Snackbar.make(view, message, Snackbar.LENGTH_LONG).show()
-                            model.error.value = null
+                            model.clearError()
                         }
                     }
                 }

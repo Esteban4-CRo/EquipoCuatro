@@ -8,6 +8,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -242,5 +243,26 @@ class CitasViewModelTest {
         assertFalse(viewModel.deleted.value)
         assertFalse(viewModel.deleting.value)
         assertEquals("No se pudo eliminar la cita. Intenta de nuevo.", viewModel.error.value)
+    }
+
+    @Test
+    fun `detail follows the selected record until deletion`() = runTest {
+        val repository = mock<CitaRepository>()
+        whenever(repository.citas).thenReturn(MutableStateFlow(emptyList()))
+        val cita = sampleCitas.first()
+        whenever(repository.observe(cita.id)).thenReturn(flow { emit(cita); emit(null) })
+        val model = CitasViewModel(repository)
+        assertEquals(listOf(cita, null), model.cita(cita.id).toList())
+        assertNull(model.error.value)
+    }
+
+    @Test
+    fun `detail read failure is distinct from a deleted appointment`() = runTest {
+        val repository = mock<CitaRepository>()
+        whenever(repository.citas).thenReturn(MutableStateFlow(emptyList()))
+        whenever(repository.observe("abc")).thenReturn(flow { throw IOException("offline") })
+        val model = CitasViewModel(repository)
+        assertTrue(model.cita("abc").toList().isEmpty())
+        assertEquals("No se pudo cargar la cita.", model.error.value)
     }
 }

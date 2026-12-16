@@ -2,7 +2,7 @@ package com.dogapp.repository
 
 import com.dogapp.data.model.Cita
 import com.dogapp.data.remote.CitaDataSource
-import com.dogapp.data.remote.DogApi
+import com.dogapp.data.remote.DogRemoteDataSource
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -12,7 +12,7 @@ class CitaRepositoryImpl
 @Inject
 constructor(
     private val dataSource: CitaDataSource,
-    private val api: DogApi,
+    private val dogs: DogRemoteDataSource,
 ) : CitaRepository {
     override val citas = dataSource.observeAll()
 
@@ -21,7 +21,7 @@ constructor(
     override suspend fun get(id: String) = dataSource.get(id)
 
     override suspend fun breeds(): List<Breed> {
-        val response = api.breeds()
+        val response = dogs.getBreeds()
         check(response.status == "success") { "No se pudo obtener el catálogo de razas." }
         return response.message
             .flatMap { (parent, children) ->
@@ -58,7 +58,7 @@ constructor(
         val photo =
             if (previous?.raza == breed.path) previous.imagenUrl
             else {
-                val response = api.image(breed.path)
+                val response = dogs.getRandomImage(breed.path)
                 check(response.status == "success" && response.message.startsWith("https://")) {
                     "No se pudo obtener la foto. Intenta de nuevo."
                 }
