@@ -23,8 +23,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
             val currentId = navController.currentDestination?.id
             if (currentId != null &&
                 currentId != R.id.splashFragment &&
-                currentId != R.id.loginFragment &&
-                currentId != R.id.registerFragment
+                currentId != R.id.loginFragment
             ) {
                 navController.setGraph(R.navigation.nav_graph)
             }

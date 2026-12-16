@@ -8,8 +8,6 @@ import javax.inject.Singleton
 class AuthRepository
 @Inject
 constructor(private val dataSource: AuthDataSource) {
-    fun isSignedIn(): Boolean = !dataSource.currentUserUid.isNullOrBlank()
-
     suspend fun signIn(email: String, password: String) {
         val cleanEmail = email.trim()
         require(cleanEmail.length in 1..40) { "Email inválido." }
@@ -27,8 +25,6 @@ constructor(private val dataSource: AuthDataSource) {
         }
         dataSource.signUp(cleanEmail, password)
     }
-
-    fun signOut() = dataSource.signOut()
 
     companion object {
         private val EMAIL_REGEX = Regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
