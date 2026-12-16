@@ -66,3 +66,8 @@ El APK se genera en `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions 
 ## Nueva cita
 
 [Validaciones y captura de MP2](docs/MP2-NUEVA-CITA.md). Los documentos y las capturas de MP1 describen la versión anterior con Room y biometría.
+
+### HU-4.0: Ventana Detalle de la Cita
+- Lectura en tiempo real del documento de la cita desde Cloud Firestore (`DetailFragment`).
+- Visualización de foto de la mascota (Coil), turno, raza, síntoma y datos del propietario.
+- Botones de acción para volver a Home, ir a Editar (HU-5.0) o eliminar el registro en Firestore.
