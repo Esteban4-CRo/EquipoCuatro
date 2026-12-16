@@ -78,6 +78,8 @@ constructor(
     private fun computeCanSave() =
         ready.value &&
             !busy.value &&
+            !completed.value &&
+            CitaValidation.valid(nombre, propietario, telefono) &&
             CitaValidation.required(nombre, raza, propietario, telefono)
 
     fun updateCanSave() {
@@ -87,6 +89,7 @@ constructor(
     fun loadBreeds() {
         if (loadingBreeds.value) return
         loadingBreeds.value = true
+        error.value = null
         viewModelScope.launch {
             try {
                 breeds.value = repository.breeds()
@@ -134,8 +137,13 @@ constructor(
     }
 
     fun save(id: String) {
-        if (busy.value || !ready.value) return
-        if (sintoma.isBlank()) {
+        if (busy.value || !ready.value || completed.value) return
+        error.value = null
+        if (!computeCanSave()) {
+            error.value = "Revisa los datos del paciente."
+            return
+        }
+        if (sintoma !in CitaValidation.symptoms) {
             error.value = "Selecciona un síntoma"
             return
         }

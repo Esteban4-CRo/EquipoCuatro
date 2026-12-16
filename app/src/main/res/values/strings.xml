@@ -35,4 +35,5 @@
     <string name="form_hint">Completa la información para preparar su atención.</string>
     <string name="edit_hint">Actualiza los datos de esta cita. El turno se conserva.</string>
     <string name="breed_hint">Escribe al menos dos letras y elige una raza.</string>
+    <string name="saving_appointment">Guardando cita…</string>
 </resources>

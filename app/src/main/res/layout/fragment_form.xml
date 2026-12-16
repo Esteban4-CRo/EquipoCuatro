@@ -71,13 +71,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:hint="@string/pet_name">
+                    android:hint="@string/pet_name"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="15">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:enabled="@{!isBusy}"
+                        android:imeOptions="actionNext"
                         android:inputType="textCapWords"
                         android:maxLength="15"
                         android:maxLines="1"
@@ -91,7 +94,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:hint="@string/breed">
+                    android:hint="@string/breed"
+                    app:helperText="@string/breed_hint">
 
                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/breed"
@@ -113,13 +117,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:hint="@string/owner">
+                    android:hint="@string/owner"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="30">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/owner"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:enabled="@{!isBusy}"
+                        android:imeOptions="actionNext"
                         android:inputType="textCapWords"
                         android:maxLength="30"
                         android:maxLines="1"
@@ -141,21 +148,14 @@
                         android:layout_height="wrap_content"
                         android:digits="0123456789"
                         android:enabled="@{!isBusy}"
-                        android:inputType="phone"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
                         android:maxLength="10"
                         android:maxLines="1"
                         android:minHeight="56dp"
                         android:text="@={viewModel.telefonoLive}"
                         android:textSize="16sp" />
                 </com.google.android.material.textfield.TextInputLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="@string/breed_hint"
-                    android:textColor="@color/muted"
-                    android:textSize="12sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/retry"
@@ -204,7 +204,7 @@
                     android:enabled="@{viewModel.canSave}"
                     android:onClick="@{() -> viewModel.save(citaId)}"
                     android:paddingHorizontal="28dp"
-                    android:text="@{editing ? @string/edit : @string/save}"
+                    android:text="@{isBusy ? @string/saving_appointment : (editing ? @string/edit : @string/save)}"
                     app:icon="@drawable/ic_save" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
