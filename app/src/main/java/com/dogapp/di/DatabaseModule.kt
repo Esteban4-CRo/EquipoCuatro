@@ -8,7 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-// El proyecto persiste en Cloud Firestore (no usa Room).
+// El proyecto persiste en Cloud Firestore
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {

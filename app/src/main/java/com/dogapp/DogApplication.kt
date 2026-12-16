@@ -7,6 +7,6 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class DogApplication : Application() {
-    // Expuesto para la prueba instrumentada opcional LiveApiSmokeTest.
+
     @Inject lateinit var repository: CitaRepository
 }
