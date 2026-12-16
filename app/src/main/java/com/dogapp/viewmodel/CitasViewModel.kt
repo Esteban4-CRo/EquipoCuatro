@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dogapp.data.model.Cita
 import com.dogapp.repository.CitaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,8 +19,9 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+@HiltViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
-class CitasViewModel(val repository: CitaRepository) : ViewModel() {
+class CitasViewModel @Inject constructor(val repository: CitaRepository) : ViewModel() {
     private val reloadTrigger = MutableStateFlow(0)
     private var hasLoadedOnce = false
 

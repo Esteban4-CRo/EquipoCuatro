@@ -7,13 +7,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dogapp.data.model.Cita
 import com.dogapp.repository.*
+import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class FormViewModel(private val repository: CitaRepository, private val saved: SavedStateHandle) :
-    ViewModel() {
+@HiltViewModel
+class FormViewModel
+@Inject
+constructor(
+    private val repository: CitaRepository,
+    private val saved: SavedStateHandle,
+) : ViewModel() {
     val nombreLive: MutableLiveData<String> = saved.getLiveData("nombre", "")
     val propietarioLive: MutableLiveData<String> = saved.getLiveData("propietario", "")
     val telefonoLive: MutableLiveData<String> = saved.getLiveData("telefono", "")

@@ -56,7 +56,7 @@ class FakeDogApi : DogApi {
 class CitaRepositoryTest {
     private val dataSource = MemoryCitaDataSource()
     private val api = FakeDogApi()
-    private val repository = CitaRepository(dataSource, api)
+    private val repository = CitaRepositoryImpl(dataSource, api)
 
     private suspend fun save(id: String = "", breed: String = "akita", symptom: String = "No come") =
         repository.save(id, "  Luna  ", Breed(breed, breed), " Ana ", "3001234567", symptom)

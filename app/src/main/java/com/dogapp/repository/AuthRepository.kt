@@ -1,8 +1,13 @@
 package com.dogapp.repository
 
 import com.dogapp.data.remote.AuthDataSource
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class AuthRepository(private val dataSource: AuthDataSource) {
+@Singleton
+class AuthRepository
+@Inject
+constructor(private val dataSource: AuthDataSource) {
     fun isSignedIn(): Boolean = !dataSource.currentUserUid.isNullOrBlank()
 
     suspend fun signIn(email: String, password: String) {

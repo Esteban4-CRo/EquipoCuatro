@@ -15,11 +15,13 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentDetailBinding
 import com.dogapp.viewmodel.CitasViewModel
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class DetailFragment : Fragment(R.layout.fragment_detail) {
-    private val model: CitasViewModel by viewModels { DogViewModelFactory(repository()) }
+    private val model: CitasViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = DataBindingUtil.bind<FragmentDetailBinding>(view)!!

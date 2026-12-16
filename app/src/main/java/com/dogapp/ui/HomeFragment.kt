@@ -16,10 +16,12 @@ import com.dogapp.R
 import com.dogapp.databinding.FragmentHomeBinding
 import com.dogapp.viewmodel.CitasViewModel
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class HomeFragment : Fragment(R.layout.fragment_home) {
-    private val model: CitasViewModel by viewModels { DogViewModelFactory(repository()) }
+    private val model: CitasViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = DataBindingUtil.bind<FragmentHomeBinding>(view)!!
